@@ -1,0 +1,39 @@
+name: Build Unity Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Unity 2022.3 Android APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: unity-project/Library
+          key: Library-Android-${{ hashFiles('unity-project/Packages/**') }}
+
+      - name: Build Unity APK with Baked Lighting
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity-project
+          targetPlatform: Android
+          unityVersion: 2022.3.42f1
+          buildMethod: ApexRush.Editor.BakeLightingAndBuild.BakeAndBuildAndroidAPK
+          androidExportType: androidPackage
+
+      - name: Upload Unity APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-rush-unity-apk
+          path: unity-project/Builds/apex-rush-unity.apk

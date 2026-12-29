@@ -1,0 +1,17 @@
+# Unity generated folders
+unity-project/[Ll]ibrary/
+unity-project/[Tt]emp/
+unity-project/[Oo]bj/
+unity-project/[Bb]uild/
+unity-project/[Bb]uilds/
+unity-project/[Ll]ogs/
+unity-project/[Uu]ser[Ss]ettings/
+unity-project/*.csproj
+unity-project/*.sln
+
+# Android wrapper temp build files
+android-wrapper/build/
+
+# OS files
+.DS_Store
+Thumbs.db
